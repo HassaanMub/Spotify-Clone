@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+    <!--Navbar-->
+    <div class="nav">
+        <!-- Logo -->
+        <div class="logo">
+            <svg id="spotify-logo" viewBox="0 0 24 24" width="40" height="40" fill="#1DB954">
+                <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+            </svg>
+        </div>
+        <!-- Search Bar -->
+        <div class="search">
+            <div id="house-icon"><i class="fa fa-home"></i></div>
+            <div class="searchbar">
+                 <div id="search-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+                <input type="text" placeholder="What do you want to play?" id="searchbar-input">
+                 <div id="browse-icon"><i class="fa-solid fa-window-maximize"></i></div>
+            </div>
+        </div>
+        <!-- Options -->
+        <div class="options">
+            <a href="https://www.spotify.com/pk-en/premium/"><button class="explore-prem">Explore Premium</button></a>
+            <div class="inst-app">
+                <div class="download-arrow"><i class="fa-solid fa-arrow-down"></i></div>
+                <span>Install App</span>
+            </div>
+            <div id="nav-icons">
+            <div id="bell-icon"><i class="fa-regular fa-bell"></i></div>
+            <div id="ppl-icon"><i class="fa-solid fa-people-group"></i></div>
+            <div class="acc-id">H</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="body">
+        <div class="library">
+
+            <div id="stickyheader">
+                <div id="top-shelf">
+                <div id="library-text"><b style="color: white;">Your Library</b></div>
+                <div id="library-btns">
+                    <button id="create-btn"><span id="create-btn-plus">+</span> <b id="create-btn-text">Create</b></button>
+                    <div id="resize-btn"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></div>
+                    <button class="collapse-btn" id="library-collapse-btn" title="Collapse library">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                </div>
+                </div>
+                <div id="bottom-shelf">
+                    <button>Playlists</button>
+                    <button>Artists</button>
+                    <button>Albums</button>
+                </div>
+            </div>
+
+            <div id="libraries"></div>
+
+            <!-- Collapsed Library Icons -->
+            <div id="collapsed-library-icons">
+                <button class="collapsed-icon-btn" id="expand-library-btn" title="Expand library">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <button class="collapsed-icon-btn" id="collapsed-create-btn" title="Create playlist">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+                <div id="collapsed-playlist-covers"></div>
+            </div>
+        </div>
+
+
+        <div class="playlist">
+            <!--Liked Songs Page-->
+            <div class="liked-main-page" id="playlist-1">
+                <div id="liked-songs-head">
+                    <div id="liked-songs-pic-head">&#10084;</div>
+                    <div id="liked-songs-head-details">
+                        <span id="playlist-type">Playlist</span>
+                        <span id="playlist-name">Liked Songs</span>
+                        <span id="creator-songs">Hassaan <span id="playlist-song-quantity">• 513 songs</span></span>
+                    </div>
+                </div>
+    
+                <div class="songs-list-liked">
+                    <div id="liked-songs-list">
+                        <div id="guide-buttons">
+                            <div id="left-shelf">
+                                <div id="pause-play"><i class="fa-solid fa-play"></i></div>
+                                <div class="container-shuffleIcon"><i class="fa-solid fa-shuffle" id="shuffle-icon"></i></div>
+                                <i class="fa-regular fa-circle-down" id="download-icon"></i>
+                            </div>
+                            <div id="right-shelf">
+                                <span>List</span>
+                                <i class="fa-solid fa-list-ul"></i>
+                            </div>
+                        </div>
+                        <div id="title-bar">
+                            <div id="title-bar-options">
+                                <div id="options-title-bar-left">
+                                    <span>#</span>
+                                    <span>Title</span>
+                                </div>
+                                <div id="options-title-bar-right">
+                                    <i class="fa-regular fa-clock" id="stopwatch-icon"></i>
+                                </div>
+                            </div>
+                            <div id="title-bar-line"></div>
+                        </div>
+                        <div class="songs-list-main"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!--Home Page-->
+            <div id="homepage">
+                <!-- Navbar always visible -->
+                <div id="homepage-navbar">
+                    <button class="homepage-btns"><span>All</span></button>
+                    <button class="homepage-btns"><span>Music</span></button>
+                </div>
+
+                <!-- Default Homepage View -->
+                <div id="homepage-default">
+                    <div id="homepage-libraries"></div>
+                </div>
+
+                <!-- Search Results View -->
+                <div id="search-results">
+                    <!-- Top Section: Top Result + Songs -->
+                    <div class="search-top-section">
+                        <!-- Top Result -->
+                        <div id="top-result-container">
+                            <h2 class="top-result-heading">Top result</h2>
+                            <div id="top-result-card"></div>
+                        </div>
+
+                        <!-- Songs Grid -->
+                        <div id="songs-grid-container">
+                            <h2 class="songs-grid-heading">Songs</h2>
+                            <div id="songs-grid"></div>
+                        </div>
+                    </div>
+
+                    <!-- Artists Section -->
+                    <div id="artists-section">
+                        <h2 class="section-heading">Artists</h2>
+                        <div class="artists-scroll" id="artists-scroll"></div>
+                    </div>
+
+                    <!-- Albums Section -->
+                    <div id="albums-section">
+                        <h2 class="section-heading">Albums</h2>
+                        <div class="albums-scroll" id="albums-scroll"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="song-details">
+            <!-- Collapse Button -->
+            <button class="collapse-btn" id="sd-collapse-btn" title="Collapse panel">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+            
+            <!-- Expand Button (shown when collapsed) -->
+            <button id="sd-expand-btn" title="Expand panel">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+
+            <!-- Empty State -->
+            <div class="song-details-empty" id="sd-empty">
+                <i class="fa-solid fa-music"></i>
+                <span>Play a song to see details</span>
+            </div>
+
+            <!-- Song Details Content -->
+            <div class="song-details-content" id="sd-content">
+                <div class="sd-header" id="sd-header-title">Song Name</div>
+                
+                <div class="sd-album-art" id="sd-album-art">
+                    <img src="" alt="Album Art" id="sd-album-img">
+                </div>
+
+                <div class="sd-song-info">
+                    <div class="sd-song-text">
+                        <span class="sd-song-title" id="sd-song-title">Song Title</span>
+                        <span class="sd-song-artist" id="sd-song-artist">Artist Name</span>
+                    </div>
+                    <div class="sd-add-btn" id="sd-add-btn">
+                        <i class="fa-solid fa-plus"></i>
+                    </div>
+                </div>
+
+                <div class="sd-artist-section">
+                    <span class="sd-artist-label">About the artist</span>
+                    <div class="sd-artist-image-container" id="sd-artist-container">
+                        <img src="" alt="Artist" id="sd-artist-img">
+                        <div class="sd-artist-overlay">
+                            <span>Artist</span>
+                            <div class="sd-artist-name" id="sd-artist-name">Artist Name</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Toast -->
+    <div id="edit-toast-overlay" style="display: none;">
+        <div id="edit-toast">
+            <div class="toast-header">
+                <h2>Edit Playlist</h2>
+                <span id="close-edit-toast">&times;</span>
+            </div>
+            <div class="toast-body">
+                <div class="toast-left">
+                    <div class="toast-input-group">
+                        <label>Playlist Name</label>
+                        <input type="text" id="edit-playlist-name" placeholder="Enter playlist name">
+                    </div>
+                    <div class="toast-input-group">
+                        <label>Playlist Type</label>
+                        <select id="edit-playlist-type">
+                            <option value="true">Public</option>
+                            <option value="false">Private</option>
+                        </select>
+                    </div>
+                    <div class="toast-input-group">
+                        <label>Change Picture</label>
+                        <input type="file" id="edit-playlist-picture" accept="image/*">
+                    </div>
+                    <button id="save-playlist-btn">Save Changes</button>
+                </div>
+                <div class="toast-right">
+                    <div id="edit-playlist-preview">
+                        <img id="preview-image" src="" alt="Playlist Cover">
+                        <div id="preview-default">
+                            <i class="fa-solid fa-music"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Toast -->
+    <div id="delete-toast-overlay" style="display: none;">
+        <div id="delete-toast">
+            <h2>Delete Playlist</h2>
+            <p>Are you sure you want to delete this playlist? This action cannot be undone.</p>
+            <div class="delete-toast-buttons">
+                <button id="confirm-delete-btn">Confirm</button>
+                <button id="cancel-delete-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dropdown Menu -->
+    <div id="dropdown-menu" style="display: none;">
+        <div class="dropdown-option" id="edit-option">
+            <i class="fa-solid fa-pen"></i>
+            <span>Edit</span>
+        </div>
+        <div class="dropdown-option" id="delete-option">
+            <i class="fa-solid fa-trash"></i>
+            <span>Delete</span>
+        </div>
+    </div>
+
+    <!-- Song Options Dropdown -->
+    <div id="song-dropdown" style="display: none;">
+        <div class="song-dropdown-option" id="add-to-liked-option">
+            <div class="song-dropdown-icon">
+                <i class="fa-solid fa-plus"></i>
+            </div>
+            <span>Add to Liked Songs</span>
+        </div>
+        <div class="song-dropdown-option" id="add-to-playlist-option">
+            <i class="fa-solid fa-plus add-playlist-icon"></i>
+            <span>Add to Playlist</span>
+            <i class="fa-solid fa-chevron-right chevron-icon"></i>
+        </div>
+    </div>
+
+    <!-- Playlist Sub-Dropdown -->
+    <div id="playlist-subdropdown" style="display: none;"></div>
+
+    <!-- Song Toast Notification -->
+    <div id="song-toast"></div>
+
+    <!-- FOOTER MUSIC PLAYER -->
+    <div class="footer">
+        <!-- Left Section: Song Info -->
+        <div class="footer-left">
+            <div id="footer-song-img">
+                <i class="fa-solid fa-music"></i>
+            </div>
+            <div id="footer-song-info">
+                <span id="footer-song-title">No song playing</span>
+                <span id="footer-song-artist">-</span>
+            </div>
+            <div id="footer-add-btn" style="display: none;">
+                <i class="fa-solid fa-plus"></i>
+            </div>
+        </div>
+
+        <!-- Center Section: Controls -->
+        <div class="footer-center">
+            <div class="player-controls">
+                <button id="shuffle-btn" class="control-btn" title="Shuffle">
+                    <i class="fa-solid fa-shuffle"></i>
+                </button>
+                <button id="prev-btn" class="control-btn" title="Previous">
+                    <i class="fa-solid fa-backward-step"></i>
+                </button>
+                <button id="play-pause-btn" class="play-pause-btn" title="Play">
+                    <i class="fa-solid fa-play" id="play-pause-icon"></i>
+                </button>
+                <button id="next-btn" class="control-btn" title="Next">
+                    <i class="fa-solid fa-forward-step"></i>
+                </button>
+                <button id="repeat-btn" class="control-btn" title="Repeat">
+                    <i class="fa-solid fa-repeat"></i>
+                </button>
+            </div>
+            <div class="progress-container">
+                <span id="current-time">0:00</span>
+                <div class="progress-bar" id="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                    <div class="progress-dot" id="progress-dot"></div>
+                </div>
+                <span id="total-time">0:30</span>
+            </div>
+        </div>
+
+        <!-- Right Section: Volume -->
+        <div class="footer-right">
+            <button id="volume-btn" class="control-btn" title="Volume">
+                <i class="fa-solid fa-volume-high" id="volume-icon"></i>
+            </button>
+            <div class="volume-bar" id="volume-bar">
+                <div class="volume-fill" id="volume-fill"></div>
+                <div class="volume-dot" id="volume-dot"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Playlist Dropdown -->
+    <div id="footer-playlist-dropdown" style="display: none;">
+        <div class="footer-dropdown-header">
+            <input type="text" id="footer-playlist-search" placeholder="Search playlists...">
+        </div>
+        <div class="footer-dropdown-list" id="footer-dropdown-list">
+            <!-- Playlists will be populated here -->
+        </div>
+        <div class="footer-dropdown-actions">
+            <button id="footer-cancel-btn">Cancel</button>
+            <button id="footer-done-btn" style="display: none;">Done</button>
+        </div>
+    </div>
+
+    <!-- Hidden Audio Element -->
+    <audio id="audio-player"></audio>
+
+    <script src="home.js"></script>
+</body>
+</html>
